@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="bg-blue-600 text-white py-16 mt-5">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Bienvenue sur notre plateforme de blogs !</h1>
+        <p class="text-lg md:text-xl mb-6">Découvrez nos produits et services, et partagez vos expériences.</p>
+        {% if request.user.is_authenticated and request.user.is_staff %}
+            <a href="{% url 'blog_create' %}" class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-md hover:bg-gray-200 transition" aria-label="Créer un blog">Créer un blog maintenant</a>
+        {% elif request.user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-md hover:bg-gray-200 transition" aria-label="Accéder au tableau de bord">Accéder au tableau de bord</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-md hover:bg-gray-200 transition" aria-label="S'inscrire pour partager des blogs">Rejoignez-nous dès aujourd'hui !</a>
+        {% endif %}
+    </div>
+</section>
+<section class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Nos Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-100 p-6 rounded-lg shadow-md text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Vente de produits</h3>
+                <p class="text-gray-600 mb-4">Explorez notre sélection d'ordinateurs, téléphones et frigidaires de haute qualité.</p>
+                <a href="{% url 'blog_produits' %}" class="inline-block bg-blue-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-blue-700 transition">En savoir plus</a>
+            </div>
+            <div class="bg-gray-100 p-6 rounded-lg shadow-md text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Service technique</h3>
+                <p class="text-gray-600 mb-4">Support professionnel pour la réparation et l'entretien de vos appareils.</p>
+                <a href="{% url 'blog_technique' %}" class="inline-block bg-blue-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-blue-700 transition">En savoir plus</a>
+            </div>
+            <div class="bg-gray-100 p-6 rounded-lg shadow-md text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Livraison</h3>
+                <p class="text-gray-600 mb-4">Livraison rapide et fiable directement à votre porte.</p>
+                <a href="{% url 'blog_livraison' %}" class="inline-block bg-blue-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-blue-700 transition">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container mx-auto mt-8 p-4">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Bienvenue sur Blog System</h2>
+    {% if request.user.is_authenticated and request.user.is_staff %}
+        <div class="mb-6">
+            <a href="{% url 'blog_create' %}" class="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-blue-700 transition" aria-label="Commencer à créer un blog">Commencez à créer votre blog !</a>
+        </div>
+    {% else %}
+        <div class="mb-6">
+            <a href="{% url 'register' %}" class="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-blue-700 transition" aria-label="S'inscrire pour partager votre histoire">Inscrivez-vous pour partager votre histoire !</a>
+        </div>
+    {% endif %}
+    <p class="text-gray-600">Explorez <a href="{% url 'blog_list' %}" class="text-blue-600 hover:underline">nos blogs</a> ou inscrivez-vous pour créer le vôtre !</p>
+</div>
+{% endblock %}

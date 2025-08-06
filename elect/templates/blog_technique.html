@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Service technique{% endblock %}
+
+{% block content %}
+{% load static %}
+<section class="bg-blue-600 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Service technique</h1>
+        <p class="text-lg md:text-xl mb-6">Support professionnel pour vos appareils électroniques.</p>
+        <a href="{% url 'contact' %}" class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-md hover:bg-gray-200 transition" aria-label="Contacter pour un service technique">Nous contacter</a>
+    </div>
+</section>
+<div class="container mx-auto mt-8 p-4">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Détails du service technique</h2>
+    <p class="text-gray-600 mb-4">Notre équipe d'experts propose des services de réparation pour ordinateurs, téléphones et frigidaires, incluant diagnostics, remplacement de pièces, et maintenance préventive.</p>
+    <p class="text-gray-600 mb-4">Nous offrons un service rapide avec des techniciens certifiés. Contactez-nous pour planifier une intervention.</p>
+    <div class="flex flex-col md:flex-row gap-6 mt-6">
+        <img src="{% static 'images/h.jpeg' %}" alt="Réparation d'appareils électroniques" class="w-full md:w-1/2 h-48 object-cover rounded-lg">
+        <img src="{% static 'images/ima.jpeg' %}" alt="Maintenance générale" class="w-full md:w-1/2 h-48 object-cover rounded-lg">
+    </div>
+    <div class="mt-6">
+        <a href="{% url 'services' %}" class="text-blue-600 hover:underline">Retour aux services</a>
+    </div>
+</div>
+{% endblock %}

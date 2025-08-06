@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}General Market{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Font Awesome local fallback -->
+    <link rel="stylesheet" href="{% static 'css/fontawesome.min.css' %}" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css';">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <nav class="bg-blue-600 p-4 text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/logo.jpeg' %}" alt="General Market Logo" class="inline-block max-h-8">
+            </a>
+            <div class="space-x-4">
+                <a href="{% url 'home' %}" class="hover:underline">Home</a>
+                <a href="{% url 'about' %}" class="hover:underline">About</a>
+                <a href="{% url 'services' %}" class="hover:underline">Services</a>
+                <a href="{% url 'contact' %}" class="hover:underline">Contact</a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="hover:underline">Dashboard</a>
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'blog_create' %}" class="hover:underline">Create Blog</a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="hover:underline">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="hover:underline">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="flex-grow">
+        {% if messages %}
+            <div class="container mx-auto px-4 py-4">
+                {% for message in messages %}
+                    <div class="p-4 mb-4 text-white rounded-md {% if message.tags == 'success' %}bg-green-600{% elif message.tags == 'error' %}bg-red-600{% else %}bg-blue-600{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="bg-blue-600 text-white py-8 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">General Market</h3>
+                    <p class="text-gray-200">Votre plateforme pour acheter des ordinateurs, téléphones, frigidaires et profiter de services fiables.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Liens utiles</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="{% url 'about' %}" class="hover:underline">About</a></li>
+                        <li><a href="{% url 'services' %}" class="hover:underline">Services</a></li>
+                        <li><a href="{% url 'contact' %}" class="hover:underline">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contactez-nous</h3>
+                    <p class="text-gray-200">Email: <a href="mailto:reinedonmo2@gmail.com" class="hover:underline">reinedonmo2@gmail.com</a></p>
+                    <p class="text-gray-200 mt-2">Suivez-nous sur les réseaux sociaux :</p>
+                    <div class="flex space-x-4 mt-2">
+                        <a href="https://facebook.com/generalmarket" class="text-white hover:text-gray-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/generalmarket" class="text-white hover:text-gray-300"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/generalmarket" class="text-white hover:text-gray-300"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-200">
+                <p>&copy; 2025 General Market. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

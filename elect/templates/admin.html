@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-blue-600 p-4 text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Admin Dashboard</h1>
+            <div>
+                <a href="{% url 'blog_create' %}" class="mr-4 hover:underline">Create Blog</a>
+                <a href="{% url 'blog_list' %}" class="mr-4 hover:underline">View Blogs</a>
+                <a href="{% url 'logout' %}" class="hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto mt-8 p-4">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Welcome, {{ request.user.name }} {{ request.user.surname }}</h2>
+        <p class="text-gray-600">This is the admin dashboard. Use the navigation above to create or view blogs.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Register</title>
+       <script src="https://cdn.tailwindcss.com"></script>
+   </head>
+   <body class="bg-gray-100 min-h-screen">
+       <nav class="bg-blue-600 p-4 text-white">
+           <div class="container mx-auto flex justify-between items-center">
+               <h1 class="text-xl font-bold">Blog System</h1>
+               <div class="space-x-4">
+                   <a href="{% url 'home' %}" class="hover:underline">Home</a>
+                   <a href="{% url 'about' %}" class="hover:underline">About</a>
+                   <a href="{% url 'services' %}" class="hover:underline">Services</a>
+                   <a href="{% url 'contact' %}" class="hover:underline">Contact</a>
+                   {% if request.user.is_authenticated %}
+                       <a href="{% url 'dashboard' %}" class="hover:underline">Dashboard</a>
+                       {% if request.user.is_staff %}
+                           <a href="{% url 'blog_create' %}" class="hover:underline">Create Blog</a>
+                       {% endif %}
+                       <a href="{% url 'logout' %}" class="hover:underline">Logout</a>
+                   {% else %}
+                       <a href="{% url 'login' %}" class="hover:underline">Login</a>
+                   {% endif %}
+               </div>
+           </div>
+       </nav>
+       <div class="flex items-center justify-center min-h-screen pt-16">
+           <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+               <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Register</h2>
+               {% if messages %}
+                   <div class="mb-4">
+                       {% for message in messages %}
+                           <div class="p-4 mb-2 text-sm {% if message.tags == 'error' %}text-red-700 bg-red-100{% else %}text-green-700 bg-green-100{% endif %} rounded">
+                               {{ message }}
+                           </div>
+                       {% endfor %}
+                   </div>
+               {% endif %}
+               <form method="post" class="space-y-4">
+                   {% csrf_token %}
+                   <div>
+                       <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                       <input type="email" name="email" id="email" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   </div>
+                   <div>
+                       <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                       <input type="text" name="name" id="name" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   </div>
+                   <div>
+                       <label for="surname" class="block text-sm font-medium text-gray-700">Surname</label>
+                       <input type="text" name="surname" id="surname" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   </div>
+                   <div>
+                       <label for="phone_number" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                       <input type="text" name="phone_number" id="phone_number" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   </div>
+                   <div>
+                       <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                       <input type="password" name="password" id="password" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   </div>
+                   <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 transition">Register</button>
+               </form>
+               <p class="mt-4 text-center text-sm text-gray-600">
+                   Already have an account? <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Login</a>
+               </p>
+           </div>
+       </div>
+   </body>
+   </html>
