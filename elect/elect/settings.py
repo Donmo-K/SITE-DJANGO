@@ -28,7 +28,7 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -98,7 +98,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 #     }
 # }
 DATABASES ={
-    'Edefault': dj_database_url.parse(config('DATABASE_URL'))
+    'default': dj_database_url.parse(config('DATABASE_URL'))
 
 }
 ADMIN_EMAIL = 'reinedonmo2@gmail.com'
