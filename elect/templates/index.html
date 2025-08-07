@@ -1,0 +1,24 @@
+<nav>
+    <a href="{% url 'portfolio:index' %}">Welcome</a>
+    <a href="{% url 'portfolio:about' %}">About</a>
+    <a href="{% url 'portfolio:projects' %}">Projects</a>
+    <a href="{% url 'portfolio:blogs' %}">Blogs</a>
+    <a href="{% url 'portfolio:contact' %}">Contact</a>
+    <a href="{% url 'portfolio:login' %}" style="float:right;">Login</a>
+    <a href="{% url 'portfolio:register' %}" style="float:right;">Register</a>
+</nav>
+<section>
+    <h1>Hero Section</h1>
+    <img src="/static/images/hero1.jpg" id="hero-img">
+    <div id="hero-text">Texte dynamique ici</div>
+</section>
+<script>
+    // Changement d'image simple (sans style)
+    let images = ["/static/images/hero1.jpg", "/static/images/hero2.jpg"];
+    let i = 0;
+    setInterval(function() {
+        i = (i + 1) % images.length;
+        document.getElementById('hero-img').src = images[i];
+        document.getElementById('hero-text').innerText = "Texte dynamique " + (i+1);
+    }, 3000);
+</script>

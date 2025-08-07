@@ -1,39 +1,26 @@
-# from django.shortcuts import render
+from django.views.generic import TemplateView, RedirectView
+from django.shortcuts import redirect
 
-# from django.views.generic import TemplateView
-# from django.views import View
-# from django.shortcuts import render, redirect
-# from django.urls import reverse_lazy
+class IndexView(TemplateView):
+    template_name = 'portfolio/index.html'
 
-# # Vue pour la page d'accueil
-# class HomeView(TemplateView):
-#     template_name = 'home.html'
+class AboutView(TemplateView):
+    template_name = 'portfolio/about3.html'
 
-# # Vue pour la page À propos
-# class AboutView(TemplateView):
-#     template_name = 'about.html'
+class ProjectsView(TemplateView):
+    template_name = 'portfolio/projects.html'
 
-# # Vue pour la page Services
-# class ServicesView(TemplateView):
-#     template_name = 'services.html'
+class BlogView(TemplateView):
+    template_name = 'portfolio/blogs.html'
 
-# # Vue pour la page Projets
-# class ProjectsView(TemplateView):
-#     template_name = 'projects.html'
+    def post(self, request, *args, **kwargs):
+        return redirect('blog3:blog_list')  
 
-# # Vue pour la page Blog
-# class BlogView(TemplateView):
-#     template_name = 'blog.html'
+class ContactView(TemplateView):
+    template_name = 'portfolio/contact3.html'
 
-# # Vue pour la page Contact
-# class ContactView(TemplateView):
-#     template_name = 'contact.html'
+class LoginView(TemplateView):
+    template_name = 'portfolio/login.html'
 
-# # Vue pour la page de connexion
-# class LoginView(TemplateView):
-#     template_name = 'login.html'
-
-# # Vue pour la page d'inscription (redirige vers la connexion)
-# class RegisterView(View):
-#     def get(self, request):
-#         return redirect(reverse_lazy('login'))
+class RegisterView(TemplateView):
+    template_name = 'portfolio/register.html'

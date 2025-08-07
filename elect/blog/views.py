@@ -151,3 +151,12 @@ class ContactView(View):
         except Exception as e:
             messages.error(request, f"Erreur lors de l'envoi du message : {str(e)}")
             return render(request, self.template_name)
+        
+# class Home2(View):
+
+#     template_name="home.html"
+
+#     def get(self, request):
+#         return render(request, self.template_name)
+    
+    

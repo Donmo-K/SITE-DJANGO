@@ -5,7 +5,7 @@
 {% block title %}À propos de General Market{% endblock %}
 
 {% block content %}
-<section class="bg-blue-600 text-white py-16">
+<section style="background-image: url('{% static 'images/p.jpeg' %}')" class="bg-cover bg-center text-white py-16 mt-5 bg-gray-900">    <div class="container mx-auto px-4 text-center bg-black/50 p-6 rounded-md">
     <div class="container mx-auto px-4 text-center">
        <img src="{% static 'images/logo.jpeg' %}" alt="General Market Logo" class="h-16 mb-4">
         <h1 class="text-4xl md:text-5xl font-bold mb-4">À propos de General Market</h1>
@@ -34,8 +34,8 @@
                 </div>
             </div>
             <!-- Navigation Buttons -->
-            <button id="prev-slide" class="absolute top-1/2 left-0 transform -translate-y-1/2 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700" aria-label="Slide précédent">←</button>
-            <button id="next-slide" class="absolute top-1/2 right-0 transform -translate-y-1/2 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700" aria-label="Slide suivant">→</button>
+            <button id="prev-slide" class="absolute top-1/2 left-0 transform -translate-y-1/2 bg-red-600 text-white p-2 rounded-full hover:bg-blue-700" aria-label="Slide précédent">←</button>
+            <button id="next-slide" class="absolute top-1/2 right-0 transform -translate-y-1/2 bg-red-600 text-white p-2 rounded-full hover:bg-blue-700" aria-label="Slide suivant">→</button>
             <!-- Dots -->
             <div class="flex justify-center mt-4 space-x-2" id="dots-container">
                 <span class="h-3 w-3 bg-gray-400 rounded-full cursor-pointer" data-slide="0"></span>
@@ -56,7 +56,7 @@
     function updateSlider() {
         slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
         dots.forEach((dot, index) => {
-            dot.classList.toggle('bg-blue-600', index === currentSlide);
+            dot.classList.toggle('bg-red-600', index === currentSlide);
             dot.classList.toggle('bg-gray-400', index !== currentSlide);
         });
     }
